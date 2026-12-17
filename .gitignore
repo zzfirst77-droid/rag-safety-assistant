@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+.idea/
+__pycache__/
+*.py[cod]
+db.sqlite3
+*.sqlite3
+*.sqlite3-*
+data/vectors.sqlite3
+data/vectors.sqlite3-*
+media/
+staticfiles/
+.model-cache/
+*.log

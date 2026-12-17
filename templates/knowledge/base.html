@@ -1,0 +1,9 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}安全规程问答助手{% endblock %}</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
+<body><header class="topbar"><a class="brand" href="{% url 'chat' %}"><span class="brand-mark">安</span>安全规程问答助手</a>
+{% if user.is_authenticated %}<nav><a href="{% url 'chat' %}">智能问答</a><a href="{% url 'documents' %}">知识文档</a>{% if user.is_staff %}<a href="{% url 'admin:index' %}">后台管理</a>{% endif %}</nav><div class="user-area"><span>{{ user.username }}{% if user.is_staff %}<i class="role">管理员</i>{% else %}<i class="role">普通用户</i>{% endif %}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link-button">退出</button></form></div>{% endif %}</header>
+<main class="page">{% if messages %}{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}{% endif %}{% block content %}{% endblock %}</main>
+{% block scripts %}{% endblock %}</body></html>
+{# 全站共用外框：顶部导航、登录用户信息、页面内容区和消息提示。 #}
